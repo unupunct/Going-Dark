@@ -1,0 +1,71 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <UseWindowsForms>true</UseWindowsForms>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <LangVersion>latest</LangVersion>
+
+    <AssemblyName>GOING-DARK</AssemblyName>
+    <RootNamespace>GoingDark</RootNamespace>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <ApplicationIcon>Assets\going-dark.ico</ApplicationIcon>
+
+    <Platforms>x64</Platforms>
+    <PlatformTarget>x64</PlatformTarget>
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+    <SelfContained>true</SelfContained>
+
+    <PublishSingleFile>true</PublishSingleFile>
+    <IncludeNativeLibrariesForSelfExtract>true</IncludeNativeLibrariesForSelfExtract>
+    <EnableCompressionInSingleFile>true</EnableCompressionInSingleFile>
+    <PublishReadyToRun>true</PublishReadyToRun>
+    <!-- Trimming breaks WMI / WPF reflection and the hardware libraries. Never enable. -->
+    <PublishTrimmed>false</PublishTrimmed>
+    <DebugType>none</DebugType>
+
+    <!-- Required by the Corsair iCUE SDK binding, which uses fixed-size struct buffers. -->
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <!-- InvariantGlobalization must stay off: WPF's font cache (MS.Internal.FontCache.
+         MajorLanguages) fails to initialise without globalization data, which kills all text
+         rendering at startup. -->
+    <InvariantGlobalization>false</InvariantGlobalization>
+    <SatelliteResourceLanguages>en</SatelliteResourceLanguages>
+    <GenerateDocumentationFile>false</GenerateDocumentationFile>
+    <!-- WFAC010: the WinForms analyser wants DPI configured in code, but this is a WPF app and
+         WPF reads per-monitor DPI awareness from the manifest. Keep the manifest. -->
+    <NoWarn>$(NoWarn);WFAC010</NoWarn>
+
+    <Version>1.0.0</Version>
+    <FileVersion>1.0.0.0</FileVersion>
+    <AssemblyVersion>1.0.0.0</AssemblyVersion>
+    <Product>GOING DARK</Product>
+    <AssemblyTitle>GOING DARK - RGB Control System</AssemblyTitle>
+    <Company>unupunct</Company>
+    <Copyright>Copyright (c) 2026</Copyright>
+    <NeutralLanguage>en</NeutralLanguage>
+  </PropertyGroup>
+
+  <!--
+    The WindowsDesktop SDK's implicit usings omit System.IO, and UseWindowsForms alongside
+    UseWPF makes Application/Brush/Color/Point ambiguous. Fix the global using set here and
+    fully qualify the handful of WinForms types actually needed (NotifyIcon, Screen).
+  -->
+  <ItemGroup>
+    <Using Remove="System.Windows.Forms" />
+    <Using Remove="System.Drawing" />
+    <Using Include="System.IO" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="System.Management" Version="8.0.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Resource Include="Assets\going-dark.ico" />
+  </ItemGroup>
+
+</Project>

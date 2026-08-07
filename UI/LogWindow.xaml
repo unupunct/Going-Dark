@@ -1,0 +1,52 @@
+<Window x:Class="GoingDark.UI.LogWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="DIAGNOSTIC LOG" Width="760" Height="520"
+        WindowStartupLocation="CenterOwner" WindowStyle="None" ResizeMode="CanResize"
+        ShowInTaskbar="False" Background="{StaticResource BgBrush}">
+
+    <Border BorderBrush="{DynamicResource AccentDimBrush}" BorderThickness="1">
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="*" />
+                <RowDefinition Height="Auto" />
+            </Grid.RowDefinitions>
+
+            <Grid Grid.Row="0" Background="#FF060A0D" Height="32"
+                  MouseLeftButtonDown="TitleBar_MouseLeftButtonDown">
+                <TextBlock Text="DIAGNOSTIC LOG" Style="{StaticResource BaseText}" FontSize="11"
+                           FontWeight="Bold" VerticalAlignment="Center" Margin="14,0,0,0"
+                           Foreground="{DynamicResource AccentBrush}" />
+                <Button Style="{StaticResource ChromeButton}" Content="&#x2715;" HorizontalAlignment="Right"
+                        Click="Close_Click" />
+            </Grid>
+
+            <ScrollViewer Grid.Row="1" x:Name="Scroller" Style="{StaticResource ThinScrollViewer}"
+                          Margin="12,10,6,10">
+                <TextBox x:Name="LogText" IsReadOnly="True" Background="Transparent" BorderThickness="0"
+                         FontFamily="{StaticResource MonoFont}" FontSize="11"
+                         Foreground="{StaticResource TextDimBrush}"
+                         TextWrapping="NoWrap" VerticalScrollBarVisibility="Disabled"
+                         HorizontalScrollBarVisibility="Disabled" IsTabStop="False"
+                         SelectionBrush="{DynamicResource AccentDimBrush}" />
+            </ScrollViewer>
+
+            <Grid Grid.Row="2" Margin="12,0,12,12">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="8" />
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <Button Grid.Column="0" Style="{StaticResource FlatButton}" Content="OPEN LOG FILE"
+                        Click="OpenFile_Click" />
+                <Button Grid.Column="2" Style="{StaticResource FlatButton}" Content="COPY"
+                        Click="Copy_Click" />
+                <TextBlock Grid.Column="4" x:Name="PathText" Style="{StaticResource DimText}"
+                           VerticalAlignment="Center" TextTrimming="CharacterEllipsis" />
+            </Grid>
+        </Grid>
+    </Border>
+</Window>

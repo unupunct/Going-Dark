@@ -1,0 +1,57 @@
+<Window x:Class="GoingDark.UI.OpenRgbInfoWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="OPENRGB" Width="520" SizeToContent="Height"
+        WindowStartupLocation="CenterOwner" WindowStyle="None" ResizeMode="NoResize"
+        ShowInTaskbar="False" Background="{StaticResource BgBrush}">
+
+    <Border BorderBrush="{DynamicResource AccentDimBrush}" BorderThickness="1">
+        <Grid Background="{StaticResource GridBrush}">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+            </Grid.RowDefinitions>
+
+            <Grid Grid.Row="0" Background="#FF060A0D" Height="32"
+                  MouseLeftButtonDown="TitleBar_MouseLeftButtonDown">
+                <TextBlock Text="OPENRGB BACKEND" Style="{StaticResource BaseText}" FontSize="11"
+                           FontWeight="Bold" VerticalAlignment="Center" Margin="14,0,0,0"
+                           Foreground="{DynamicResource AccentBrush}" />
+                <Button Style="{StaticResource ChromeButton}" Content="&#x2715;" HorizontalAlignment="Right"
+                        Click="Close_Click" />
+            </Grid>
+
+            <StackPanel Grid.Row="1" Margin="20,16,20,8">
+                <StackPanel Orientation="Horizontal" Margin="0,0,0,12">
+                    <Ellipse x:Name="StateDot" Width="9" Height="9" VerticalAlignment="Center" />
+                    <TextBlock x:Name="StateText" Style="{StaticResource BaseText}" FontSize="14"
+                               FontWeight="Bold" Margin="10,0,0,0" VerticalAlignment="Center" />
+                </StackPanel>
+
+                <TextBlock x:Name="DetailText" Style="{StaticResource BaseText}" FontSize="11"
+                           Foreground="{StaticResource TextDimBrush}" TextWrapping="Wrap"
+                           Margin="0,0,0,14" />
+
+                <TextBlock Style="{StaticResource BaseText}" FontSize="11" TextWrapping="Wrap"
+                           Foreground="{StaticResource TextDimBrush}"
+                           Text="OpenRGB is an optional, third-party open-source backend. GOING DARK does not bundle, download or install it - it only talks to a copy that is already on this machine, through OpenRGB's own SDK server on port 6742. Everything else in GOING DARK works without it." />
+
+                <TextBlock Style="{StaticResource DimText}" TextWrapping="Wrap" Margin="0,12,0,0"
+                           Text="To enable it: install OpenRGB yourself from openrgb.org, then turn on 'Enable SDK Server' inside OpenRGB (it is on by default in current releases) and rescan here." />
+            </StackPanel>
+
+            <Grid Grid.Row="2" Margin="20,10,20,18">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <Button Grid.Column="0" x:Name="StartServerButton" Style="{StaticResource FlatButton}"
+                        Content="START OPENRGB SERVER" Visibility="Collapsed" Click="StartServer_Click" />
+                <Button Grid.Column="2" Style="{StaticResource FlatButton}" Content="RESCAN AND CLOSE"
+                        Click="Rescan_Click" IsDefault="True" />
+            </Grid>
+        </Grid>
+    </Border>
+</Window>

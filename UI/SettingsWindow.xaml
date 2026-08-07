@@ -1,0 +1,103 @@
+<Window x:Class="GoingDark.UI.SettingsWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="SETTINGS" Width="520" Height="640"
+        WindowStartupLocation="CenterOwner" WindowStyle="None" ResizeMode="NoResize"
+        ShowInTaskbar="False" Background="{StaticResource BgBrush}">
+
+    <Border BorderBrush="{DynamicResource AccentDimBrush}" BorderThickness="1">
+        <Grid Background="{StaticResource GridBrush}">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="*" />
+                <RowDefinition Height="Auto" />
+            </Grid.RowDefinitions>
+
+            <Grid Grid.Row="0" Background="#FF060A0D" Height="32" MouseLeftButtonDown="TitleBar_MouseLeftButtonDown">
+                <TextBlock Text="SETTINGS" Style="{StaticResource BaseText}" FontSize="11" FontWeight="Bold"
+                           VerticalAlignment="Center" Margin="14,0,0,0"
+                           Foreground="{DynamicResource AccentBrush}" />
+                <Button Style="{StaticResource ChromeButton}" Content="&#x2715;" HorizontalAlignment="Right"
+                        Click="Cancel_Click" />
+            </Grid>
+
+            <ScrollViewer Grid.Row="1" Style="{StaticResource ThinScrollViewer}" Margin="0,4,0,0">
+                <StackPanel Margin="20,12,20,12">
+
+                    <TextBlock Text="GENERAL" Style="{StaticResource SectionHeader}" Margin="0,0,0,12" />
+                    <CheckBox x:Name="StartWithWindowsBox" Style="{StaticResource ConsoleCheckBox}"
+                              Content="Start with Windows" />
+                    <CheckBox x:Name="AutoDarkBox" Style="{StaticResource ConsoleCheckBox}"
+                              Content="Auto GO DARK on startup" />
+                    <CheckBox x:Name="MinimiseToTrayBox" Style="{StaticResource ConsoleCheckBox}"
+                              Content="Minimise to tray instead of closing" />
+                    <CheckBox x:Name="StartMinimisedBox" Style="{StaticResource ConsoleCheckBox}"
+                              Content="Start minimised to tray" />
+                    <CheckBox x:Name="ConfirmRestoreBox" Style="{StaticResource ConsoleCheckBox}"
+                              Content="Confirm before restoring RGB" />
+
+                    <Rectangle Height="1" Fill="{StaticResource EdgeBrush}" Margin="0,8,0,16" />
+
+                    <TextBlock Text="APPEARANCE" Style="{StaticResource SectionHeader}" Margin="0,0,0,10" />
+                    <TextBlock Text="Accent" Style="{StaticResource DimText}" Margin="0,0,0,6" />
+                    <StackPanel Orientation="Horizontal" Margin="0,0,0,14">
+                        <RadioButton x:Name="AccentGreen" Style="{StaticResource ChipRadio}" GroupName="accent"
+                                     Content="GREEN" />
+                        <RadioButton x:Name="AccentCyan" Style="{StaticResource ChipRadio}" GroupName="accent"
+                                     Content="CYAN" />
+                        <RadioButton x:Name="AccentPurple" Style="{StaticResource ChipRadio}" GroupName="accent"
+                                     Content="PURPLE" />
+                        <RadioButton x:Name="AccentRed" Style="{StaticResource ChipRadio}" GroupName="accent"
+                                     Content="RED" />
+                    </StackPanel>
+
+                    <TextBlock Text="Animation" Style="{StaticResource DimText}" Margin="0,0,0,6" />
+                    <StackPanel Orientation="Horizontal" Margin="0,0,0,14">
+                        <RadioButton x:Name="AnimLow" Style="{StaticResource ChipRadio}" GroupName="anim"
+                                     Content="LOW" />
+                        <RadioButton x:Name="AnimMedium" Style="{StaticResource ChipRadio}" GroupName="anim"
+                                     Content="MEDIUM" />
+                        <RadioButton x:Name="AnimHigh" Style="{StaticResource ChipRadio}" GroupName="anim"
+                                     Content="HIGH" />
+                    </StackPanel>
+
+                    <CheckBox x:Name="SoundBox" Style="{StaticResource ConsoleCheckBox}"
+                              Content="Sound effects" />
+
+                    <Rectangle Height="1" Fill="{StaticResource EdgeBrush}" Margin="0,8,0,16" />
+
+                    <TextBlock Text="BACKEND" Style="{StaticResource SectionHeader}" Margin="0,0,0,10" />
+                    <StackPanel Orientation="Horizontal" Margin="0,0,0,8">
+                        <RadioButton x:Name="BackendAuto" Style="{StaticResource ChipRadio}" GroupName="backend"
+                                     Content="AUTOMATIC" />
+                        <RadioButton x:Name="BackendOpenRgb" Style="{StaticResource ChipRadio}" GroupName="backend"
+                                     Content="OPENRGB ONLY" />
+                        <RadioButton x:Name="BackendVendor" Style="{StaticResource ChipRadio}" GroupName="backend"
+                                     Content="VENDOR ONLY" />
+                    </StackPanel>
+                    <TextBlock Style="{StaticResource DimText}" TextWrapping="Wrap" Margin="0,0,0,14"
+                               Text="AUTOMATIC uses every backend that reports itself controllable. Vendor SDK sessions (Razer Chroma, Corsair iCUE, Logitech) only hold devices dark while GOING DARK is running; OpenRGB writes to the hardware directly." />
+
+                    <Rectangle Height="1" Fill="{StaticResource EdgeBrush}" Margin="0,0,0,16" />
+
+                    <TextBlock Text="DATA" Style="{StaticResource SectionHeader}" Margin="0,0,0,8" />
+                    <TextBlock x:Name="DataPathText" Style="{StaticResource DimText}" TextWrapping="Wrap" />
+                    <Button x:Name="OpenDataFolderButton" Style="{StaticResource FlatButton}"
+                            Content="OPEN DATA FOLDER" HorizontalAlignment="Left" Margin="0,10,0,0"
+                            Click="OpenDataFolder_Click" />
+                </StackPanel>
+            </ScrollViewer>
+
+            <Grid Grid.Row="2" Margin="20,0,20,18">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="8" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+                <Button Grid.Column="0" Style="{StaticResource FlatButton}" Content="CANCEL" Click="Cancel_Click" />
+                <Button Grid.Column="2" Style="{StaticResource FlatButton}" Content="SAVE" Click="Save_Click"
+                        IsDefault="True" />
+            </Grid>
+        </Grid>
+    </Border>
+</Window>

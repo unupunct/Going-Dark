@@ -1,0 +1,8 @@
+bin/
+obj/
+publish/
+*.exe
+*.user
+*.suo
+.vs/
+GoingDark.Data/
